@@ -1,0 +1,81 @@
+<div class="flex flex-col h-full">
+  <!-- Story listing -->
+  <div class="flex flex-col flex-1 overflow-y-auto py-2">
+    <button (click)="addStory()" class="flex items-center justify-center bg-stone-800 hover:bg-stone-700 text-white rounded-xs py-2 cursor-pointer shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)]">
+      New Story
+    </button>
+
+    <div class="flex flex-col gapy-y-1 mt-4">
+      <span class="text-stone-500 font-semibold text-sm">Pinned Stories</span>
+
+      @if (!pinnedStories.length) {
+      <span class="text-sm text-gray-500 px-2">No Pinned Stories</span>
+      }
+
+      @for(story of pinnedStories; track story._id) {
+        <a routerLinkActive="bg-stone-200" routerLink="/story/{{story._id}}" class="group flex justify-between items-center gap-x-2 hover:bg-stone-200 rounded-sm px-2 h-8">
+          <span class="truncate">{{story.title}}</span>
+          <span class="flex items-center space-x-1">
+          <svg (click)="editTitle(story)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden group-hover:block size-4 hover:size-5 animate ease-in duration-300">
+            <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z" />
+          </svg>
+
+          <svg (click)="updatePin(story)" class="hidden group-hover:block size-4 hover:size-8 animate ease-in duration-300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.1218 1.87023C15.7573 0.505682 13.4779 0.76575 12.4558 2.40261L9.75191 6.73289L11.1969 8.17793C11.2355 8.1273 11.2723 8.07415 11.3071 8.01845L14.1523 3.46191C14.493 2.91629 15.2528 2.8296 15.7076 3.28445L20.6359 8.21274C21.0907 8.66759 21.0041 9.42737 20.4584 9.76806L15.9019 12.6133C15.8462 12.6481 15.793 12.6848 15.7424 12.7234L17.1874 14.1684L21.5177 11.4645C23.1546 10.4424 23.4147 8.16307 22.0501 6.79852L17.1218 1.87023Z" fill="#0F0F0F"/>
+            <path d="M3.56525 8.85242C3.6015 8.26612 3.84962 7.68582 4.32883 7.27422L5.77735 8.72274C5.75784 8.72967 5.73835 8.7368 5.71886 8.74414C5.64516 8.7719 5.61855 8.80285 5.60548 8.82181C5.58877 8.84604 5.56651 8.8937 5.56144 8.97583C5.55046 9.15333 5.62872 9.40686 5.82846 9.6066L14.3137 18.0919C14.5135 18.2916 14.767 18.3699 14.9445 18.3589C15.0266 18.3538 15.0743 18.3316 15.0985 18.3149C15.1175 18.3018 15.1484 18.2752 15.1762 18.2015C15.1835 18.182 15.1907 18.1625 15.1976 18.143L16.6461 19.5915C16.2345 20.0707 15.6542 20.3188 15.0679 20.3551C14.2853 20.4035 13.4808 20.0874 12.8995 19.5061L9.36397 15.9705L2.68394 22.6506C2.29342 23.0411 1.66025 23.0411 1.26973 22.6506C0.879206 22.26 0.879206 21.6269 1.26973 21.2363L7.94975 14.5563L4.41425 11.0208C3.83293 10.4395 3.51687 9.63502 3.56525 8.85242Z" fill="#0F0F0F"/>
+            <path d="M2.00789 2.00786C1.61736 2.39838 1.61736 3.03155 2.00789 3.42207L20.5862 22.0004C20.9767 22.3909 21.6099 22.3909 22.0004 22.0004C22.391 21.6099 22.391 20.9767 22.0004 20.5862L3.4221 2.00786C3.03158 1.61733 2.39841 1.61733 2.00789 2.00786Z" fill="#0F0F0F"/>
+          </svg>
+
+          <svg (click)="deleteStory(story, $index)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden group-hover:block size-4 hover:size-6 animate ease-in duration-300">
+            <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
+          </svg>
+
+        </span>
+        </a>
+      }
+    </div>
+
+    <div class="flex flex-col gapy-y-1 mt-4"
+      cdkDropList
+      [cdkDropListData]="unPinnedStories"
+       cdkDropListOrientation="vertical"
+       (cdkDropListDropped)="drop($event)"
+    >
+      <span class="text-stone-500 font-semibold text-sm">Your Stories</span>
+
+      @if (!unPinnedStories.length) {
+        <span class="text-sm text-gray-500 px-2">No Stories</span>
+      }
+
+      @for(story of unPinnedStories; track story._id) {
+      <a cdkDrag routerLinkActive="bg-stone-200" routerLink="/story/{{story._id}}" class="group flex justify-between items-center gap-x-2 hover:bg-stone-200 rounded-sm px-2 h-8">
+        <span class="truncate">{{story.title}}</span>
+        <span class="flex items-center space-x-1">
+          <svg (click)="editTitle(story)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden group-hover:block size-4 hover:size-5 animate ease-in duration-300">
+            <path d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z" />
+          </svg>
+
+          <svg (click)="updatePin(story)" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden group-hover:block size-6 hover:size-8 animate ease-in duration-300">
+            <path d="M13.6315 8.22382L13.2651 7.85744C11.735 6.32736 10.97 5.56232 10.1406 5.56299C9.86971 5.56321 9.60165 5.61847 9.35273 5.72542C8.59071 6.05283 8.19063 7.05807 7.39047 9.06855L7.33256 9.21406C7.10572 9.78403 6.9923 10.069 6.81015 10.2989C6.67197 10.4733 6.50565 10.6235 6.31804 10.7431C6.07076 10.9009 5.77568 10.9846 5.18554 11.1521C4.27042 11.4118 3.81287 11.5417 3.60981 11.8186C3.4589 12.0244 3.3924 12.2802 3.42392 12.5334C3.46633 12.8742 3.80265 13.2105 4.47529 13.8832L7.60579 17.0137C8.27843 17.6863 8.61475 18.0226 8.95553 18.065C9.20879 18.0966 9.46451 18.03 9.67033 17.8791C9.94727 17.6761 10.0771 17.2185 10.3369 16.3034C10.5044 15.7133 10.5881 15.4182 10.7458 15.1709C10.8655 14.9833 11.0156 14.817 11.19 14.6788C11.4199 14.4967 11.7049 14.3832 12.2749 14.1564L12.4204 14.0985C14.4309 13.2983 15.4361 12.8982 15.7635 12.1362C15.8705 11.8873 15.9257 11.6192 15.926 11.3483C15.9266 10.5189 15.1616 9.7539 13.6315 8.22382Z" stroke="#1C274C" stroke-width="1.5"/>
+            <path opacity="0.5" d="M3.34679 18.142L6.04053 15.4482" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+            <path opacity="0.5" d="M22 8H17" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+            <path opacity="0.5" d="M22 12.5H18" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+            <path opacity="0.5" d="M22 17H13" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+
+          <svg (click)="deleteStory(story, $index)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="hidden group-hover:block size-4 hover:size-6 animate ease-in duration-300">
+            <path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd" />
+          </svg>
+
+        </span>
+      </a>
+      }
+
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <button (click)="logout()" class="p-2 text-center bg-stone-300 hover:bg-stone-500 hover:text-stone-100 font-semibold cursor-pointer">
+    Logout
+  </button>
+</div>

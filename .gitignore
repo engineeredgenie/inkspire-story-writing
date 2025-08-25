@@ -1,0 +1,38 @@
+# ---- Global ----
+.DS_Store
+Thumbs.db
+*.log
+*.env
+node_modules/
+dist/
+build/
+coverage/
+
+# ---- Angular (ui) ----
+/ui/node_modules
+/ui/dist
+/ui/.angular
+/ui/.idea
+/ui/.vscode
+
+# ---- Express (be) ----
+/be/node_modules
+/be/dist
+/be/build
+/be/.vscode
+/be/.idea
+
+# ---- Logs ----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Environment Files ----
+/ui/.env
+/be/.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
